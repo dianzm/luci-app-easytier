@@ -23,17 +23,16 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.arch }}-${{ matrix.sdk }}
-    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest   <-- 删除或注释掉这一行
+    runs-on: ubuntu-24.04-riscv # <-- 改为 RISE 提供的 RISC-V 标签
     strategy:
       fail-fast: false
       matrix:
-        arch:
-          - aarch64_generic
-          - x86_64
-          
-        sdk:
-          - 22.03.7
-          - SNAPSHOT
+        include:
+          # 为 RISC-V 单独定义一个条目
+          - arch: riscv64_generic
+            sdk: SNAPSHOT # 根据 SDK 对 RISC-V 的支持情况选择
+            runs-on: ubuntu-24.04-riscv # 仅此组合使用 RISC-V Runner
 
     steps:
       - uses: actions/checkout@v6
